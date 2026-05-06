@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DNS Lookup</title>
+</head>
+<body>
+  <h2>DNS Lookup Tool</h2>
+
+  <input id="domain" placeholder="Enter domain (e.g. google.com)" />
+  <button onclick="fetchDNS()">Check</button>
+
+  <p id="loading"></p>
+  <pre id="result"></pre>
+
+  <script>
+    async function fetchDNS() {
+      const domain = document.getElementById("domain").value;
+      const resultBox = document.getElementById("result");
+      const loading = document.getElementById("loading");
+
+      if (!domain) {
+        alert("Enter a domain");
+        return;
+      }
+
+      loading.innerText = "Fetching...";
+      resultBox.innerText = "";
+
+      try {
+        const res = await fetch(`http://localhost:3000/dns/${domain}`);
+        const data = await res.json();
+
+        resultBox.innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultBox.innerText = "Error fetching data";
+      }
+
+      loading.innerText = "";
+    }
+  </script>
+</body>
+</html>
